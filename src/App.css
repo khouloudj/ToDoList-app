@@ -1,38 +1,225 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@1&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --surface-hover: #22222f;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(134, 110, 255, 0.6);
+  --accent: #866eff;
+  --accent-soft: rgba(134, 110, 255, 0.12);
+  --accent-glow: rgba(134, 110, 255, 0.25);
+  --text-primary: #f0eeff;
+  --text-secondary: #8b8aa0;
+  --text-muted: #4d4c5e;
+  --todo-bg: #1e1e2e;
+  --todo-border: rgba(255, 255, 255, 0.06);
+  --danger: #ff5e6c;
+  --danger-soft: rgba(255, 94, 108, 0.1);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-accent: 0 0 0 3px var(--accent-glow);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
   min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% -10%, rgba(134, 110, 255, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 80%, rgba(134, 110, 255, 0.07) 0%, transparent 50%),
+    var(--bg);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 60px 20px 80px;
 }
 
-.App-link {
-  color: #61dafb;
+/* ── Header ── */
+
+.App-header {
+  text-align: center;
+  margin-bottom: 48px;
 }
 
-@keyframes App-logo-spin {
+.App h1 {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #f0eeff 30%, #866eff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.App-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ── Input ── */
+
+.input {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.input input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 22px;
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input input::placeholder {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.input input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.input button {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 15px 26px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.input button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(134, 110, 255, 0.4);
+}
+
+.input button:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── Todo List ── */
+
+.todolist {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todolist-empty {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* ── Todo Item ── */
+
+.todo {
+  background: var(--todo-bg);
+  border: 1px solid var(--todo-border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  animation: slide-in 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.todo:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(2px);
+}
+
+@keyframes slide-in {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-8px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.todo-index {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  min-width: 22px;
+}
+
+.todo h3 {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.todo-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity var(--transition), color var(--transition), background var(--transition);
+}
+
+.todo:hover .todo-delete {
+  opacity: 1;
+}
+
+.todo-delete:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
 }
